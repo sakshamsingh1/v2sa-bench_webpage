@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="V2SA-Bench spatial examples.">
+  <title>V2SA-Bench — Spatial</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="speaker-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol></svg>
+  <main>
+    <header class="page-header">
+      <div class="paper-brand"><img class="paper-logo" src="../assets/images/logo.png" alt=""><span class="paper-title">V2SA-Bench: A Source-Aware Benchmark for Video-to-Spatial Audio Generation</span></div>
+      <h1>Spatial alignment</h1>
+      <p class="page-lead">Direction and distance of visible sound sources.</p>
+      <nav class="dimension-nav" aria-label="Dimensions">
+        <a href="../index.html">Semantics</a>
+        <a href="./spatial.html" aria-current="page">Spatial</a>
+        <a href="./temporal.html">Temporal</a>
+        <a href="./reverb.html">Acoustics</a>
+        <a href="./quality.html">Perceptual quality</a>
+      </nav>
+    </header>
+    <section class="dimension-section" id="spatial_static" aria-labelledby="spatial_static-title">
+      <div class="section-heading"><h2 id="spatial_static-title">Static spatial</h2><p>Looking for left, center, and right alignment.</p></div>
+      <div class="comparison-pairs native-square-pairs" aria-label="Static spatial examples">
+      <div class="comparison-pair" aria-label="Video 1">
+        <p class="original-class">Original class: tabla</p>
+        <article class="sample" id="spatial_static-sample-01">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/spatial_static_01_poster.jpg" aria-label="Static spatial example 1, score 0.0"><source src="../assets/videos/spatial_static_01.mp4" type="video/mp4"></video><span class="source-marker" style="left:75.4%;top:51.8%" aria-hidden="true"><svg><use href="#speaker-icon"></use></svg></span></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+        <article class="sample" id="spatial_static-sample-02">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/spatial_static_02_poster.jpg" aria-label="Static spatial example 1, score 1.0"><source src="../assets/videos/spatial_static_02.mp4" type="video/mp4"></video><span class="source-marker" style="left:75.4%;top:51.8%" aria-hidden="true"><svg><use href="#speaker-icon"></use></svg></span></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+      </div>
+      <div class="comparison-pair" aria-label="Video 2">
+        <p class="original-class">Original class: man speaking</p>
+        <article class="sample" id="spatial_static-sample-03">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/spatial_static_03_poster.jpg" aria-label="Static spatial example 2, score 0.0"><source src="../assets/videos/spatial_static_03.mp4" type="video/mp4"></video><span class="source-marker" style="left:48.6%;top:46.2%" aria-hidden="true"><svg><use href="#speaker-icon"></use></svg></span></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+        <article class="sample" id="spatial_static-sample-04">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/spatial_static_04_poster.jpg" aria-label="Static spatial example 2, score 1.0"><source src="../assets/videos/spatial_static_04.mp4" type="video/mp4"></video><span class="source-marker" style="left:48.6%;top:46.2%" aria-hidden="true"><svg><use href="#speaker-icon"></use></svg></span></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+      </div>
+      </div>
+    </section>
+    <section class="dimension-section" id="moving" aria-labelledby="moving-title">
+      <div class="section-heading"><h2 id="moving-title">Moving source</h2></div>
+      <div class="comparison-pairs native-square-pairs" aria-label="Moving source examples">
+      <div class="comparison-pair" aria-label="Video 1">
+        <p class="original-class">Original class: flute</p>
+        <article class="sample" id="moving-sample-01">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/moving_01_poster.jpg" aria-label="Moving source example 1, score 0.0"><source src="../assets/videos/moving_01.mp4" type="video/mp4"></video></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+        <article class="sample" id="moving-sample-02">
+          <h3 class="score-row"><span class="our-score">Our score=0.8</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/moving_02_poster.jpg" aria-label="Moving source example 1, score 0.8"><source src="../assets/videos/moving_02.mp4" type="video/mp4"></video></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+      </div>
+      <div class="comparison-pair" aria-label="Video 2">
+        <p class="original-class">Original class: sitar</p>
+        <article class="sample" id="moving-sample-03">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/moving_03_poster.jpg" aria-label="Moving source example 2, score 0.0"><source src="../assets/videos/moving_03.mp4" type="video/mp4"></video></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+        <article class="sample" id="moving-sample-04">
+          <h3 class="score-row"><span class="our-score">Our score=0.8</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/moving_04_poster.jpg" aria-label="Moving source example 2, score 0.8"><source src="../assets/videos/moving_04.mp4" type="video/mp4"></video></div>
+          <div class="energy"><span class="energy-title">Audio energy location</span><div class="energy-row"><span>L</span><div class="energy-track"><canvas class="energy-map" width="122" height="32" aria-label="Audio energy across left, center, and right"></canvas></div><span>R</span><span class="center-label">C</span></div></div>
+        </article>
+      </div>
+      </div>
+    </section>
+    <section class="dimension-section" id="two_sources" aria-labelledby="two_sources-title">
+      <div class="section-heading"><h2 id="two_sources-title">Two sources</h2></div>
+      <div class="comparison-pairs" aria-label="Two sources examples">
+      <div class="comparison-pair" aria-label="Video 1">
+        <p class="original-class">Original class: drums, guitar</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/two_sources_01_poster.jpg" aria-label="Two sources example 1, score 0.0"><source src="../assets/videos/two_sources_01.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/two_sources_02_poster.jpg" aria-label="Two sources example 1, score 1.0"><source src="../assets/videos/two_sources_02.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      <div class="comparison-pair" aria-label="Video 2">
+        <p class="original-class">Original class: guitar, accordion</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/two_sources_03_poster.jpg" aria-label="Two sources example 2, score 0.0"><source src="../assets/videos/two_sources_03.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/two_sources_04_poster.jpg" aria-label="Two sources example 2, score 1.0"><source src="../assets/videos/two_sources_04.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      </div>
+    </section>
+    <section class="dimension-section" id="distance" aria-labelledby="distance-title">
+      <div class="section-heading"><h2 id="distance-title">Distance</h2></div>
+      <div class="comparison-pairs" aria-label="Distance examples">
+      <div class="comparison-pair" aria-label="Video 1">
+        <p class="original-class">Original class: car passing by</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/distance_01_poster.jpg" aria-label="Distance example 1, score 0.0"><source src="../assets/videos/distance_01.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/distance_02_poster.jpg" aria-label="Distance example 1, score 1.0"><source src="../assets/videos/distance_02.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/videos/spatial_energy_data.js"></script>
+  <script src="../assets/js/index.js"></script>
+</body>
+</html>
