@@ -168,14 +168,14 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; 
 .hero-logo #v2sa-logo { color-scheme:light; }
 
 /* Compact project heading: logo and title share a row. */
-.hero-heading { display:flex; align-items:center; justify-content:center; gap:17px; }
-.hero-heading .hero-logo { width:66px; height:66px; flex:0 0 66px; margin:0; }
-.hero-heading h1 { margin:0; font-size:clamp(18px,1.5vw,24px); text-align:left; }
+.hero-heading { position:relative; display:flex; align-items:center; justify-content:center; width:fit-content; max-width:100%; margin-inline:auto; padding-left:83px; }
+.hero-heading .hero-logo { position:absolute; left:0; top:50%; transform:translateY(-50%); width:66px; height:66px; margin:0; }
+.hero-heading h1 { margin:0; font-size:clamp(18px,1.5vw,24px); line-height:1.2; text-align:left; }
 .understand { border-top:1px solid var(--line); padding-top:32px; }
-@media(max-width:800px) { .hero-heading { gap:13px; } .hero-heading .hero-logo { width:60px; height:60px; flex-basis:60px; } .hero-heading h1 { font-size:21px; line-height:1.35; } }
-@media(max-width:500px) { .hero-heading { align-items:center; gap:11px; } .hero-heading .hero-logo { width:52px; height:52px; flex-basis:52px; } .hero-heading h1 { font-size:18px; } }
+@media(max-width:800px) { .hero-heading { padding-left:73px; } .hero-heading .hero-logo { width:60px; height:60px; flex-basis:60px; } .hero-heading h1 { font-size:21px; line-height:1.35; } }
+@media(max-width:500px) { .hero-heading { padding-left:63px; } .hero-heading .hero-logo { width:52px; height:52px; flex-basis:52px; } .hero-heading h1 { font-size:18px; } }
 
 .understand > .comparisons { margin-top:42px; border-top:1px solid var(--line); padding-top:34px; padding-bottom:0; }
 
-.venue { margin:6px 0 0; font-size:30px; line-height:1.15; font-weight:600; letter-spacing:.04em; color:var(--accent); }
+.venue { margin:6px 0 0; font-size:30px; line-height:1.2; font-weight:560; letter-spacing:-.035em; color:var(--ink); }
 .hero .venue + .authors { margin-top:6px; }
