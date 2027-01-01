@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="V2SA-Bench semantics examples.">
+  <title>V2SA-Bench — Semantics</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="speaker-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol></svg>
+  <main>
+    <header class="page-header">
+      <a class="paper-brand" href="../index.html" aria-label="V2SA-Bench home"><img class="paper-logo" src="../assets/images/logo.png" alt=""><span class="paper-title">V2SA-Bench: A Source-Aware Benchmark for Video-to-Spatial Audio Generation</span></a>
+      <h1>Sound semantics</h1>
+      
+      <nav class="dimension-nav" aria-label="Dimensions">
+        <a href="../index.html#understand">GT walkthroughs</a>
+        <a href="../index.html#comparisons">Model comparisons</a>
+        <a href="./semantics.html" aria-current="page">Semantics</a>
+        <a href="./spatial.html">Spatial</a>
+        <a href="./temporal.html">Temporal</a>
+        <a href="./reverb.html">Acoustics</a>
+        <a href="./quality.html">Perceptual quality</a>
+      </nav>
+    </header>
+    <section class="dimension-section" id="semantics_single" aria-labelledby="semantics_single-title">
+      <div class="section-heading"><h2 id="semantics_single-title">Sound events – Single source</h2></div>
+      <div class="comparison-pairs" aria-label="Sound events – Single source examples">
+      <div class="comparison-pair" aria-label="Video 1">
+        <p class="original-class">Original class: typing on computer keyboard</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/semantics_single_01_poster.jpg" aria-label="Sound events – Single source example 1, score 0.0"><source src="../assets/videos/semantics_single_01.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/semantics_single_02_poster.jpg" aria-label="Sound events – Single source example 1, score 1.0"><source src="../assets/videos/semantics_single_02.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      <div class="comparison-pair" aria-label="Video 2">
+        <p class="original-class">Original class: bull bellowing</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/semantics_single_03_poster.jpg" aria-label="Sound events – Single source example 2, score 0.0"><source src="../assets/videos/semantics_single_03.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/semantics_single_04_poster.jpg" aria-label="Sound events – Single source example 2, score 1.0"><source src="../assets/videos/semantics_single_04.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      </div>
+    </section>
+    <section class="dimension-section" id="multi_source" aria-labelledby="multi_source-title">
+      <div class="section-heading"><h2 id="multi_source-title">Sound events – Multiple sources.</h2></div>
+      <div class="comparison-pairs" aria-label="Sound events – Multiple sources. examples">
+      <div class="comparison-pair" aria-label="Video 1">
+        <p class="original-class">Original class: playing piano, man speaking</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.5</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/multi_source_01_poster.jpg" aria-label="Sound events – Multiple sources. example 1, score 0.5"><source src="../assets/videos/multi_source_01.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/multi_source_02_poster.jpg" aria-label="Sound events – Multiple sources. example 1, score 1.0"><source src="../assets/videos/multi_source_02.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      <div class="comparison-pair" aria-label="Video 2">
+        <p class="original-class">Original class: playing cornet, man speaking</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/multi_source_03_poster.jpg" aria-label="Sound events – Multiple sources. example 2, score 0.0"><source src="../assets/videos/multi_source_03.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/multi_source_04_poster.jpg" aria-label="Sound events – Multiple sources. example 2, score 1.0"><source src="../assets/videos/multi_source_04.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      </div>
+    </section>
+    <section class="dimension-section" id="soundscape" aria-labelledby="soundscape-title">
+      <div class="section-heading"><h2 id="soundscape-title">Soundscape</h2></div>
+      <div class="comparison-pairs" aria-label="Soundscape examples">
+      <div class="comparison-pair" aria-label="Video 1">
+        <p class="original-class">Original class: metro</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/soundscape_01_poster.jpg" aria-label="Soundscape example 1, score 0.0"><source src="../assets/videos/soundscape_01.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/soundscape_02_poster.jpg" aria-label="Soundscape example 1, score 1.0"><source src="../assets/videos/soundscape_02.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      <div class="comparison-pair" aria-label="Video 2">
+        <p class="original-class">Original class: tram</p>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/soundscape_03_poster.jpg" aria-label="Soundscape example 2, score 0.0"><source src="../assets/videos/soundscape_03.mp4" type="video/mp4"></video></div>
+          
+        </article>
+        <article class="semantic-sample">
+          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
+          <div class="video-wrap"><video controls playsinline preload="metadata" poster="../assets/videos/soundscape_04_poster.jpg" aria-label="Soundscape example 2, score 1.0"><source src="../assets/videos/soundscape_04.mp4" type="video/mp4"></video></div>
+          
+        </article>
+      </div>
+      </div>
+    </section>
+  </main>
+  
+  <script src="../assets/js/index.js"></script>
+</body>
+</html>

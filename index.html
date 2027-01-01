@@ -3,120 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="V2SA-Bench semantics examples.">
-  <title>V2SA-Bench — Semantics</title>
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <meta name="description" content="V2SA-Bench: source-aware evaluation of semantics, timing, spatial alignment, acoustics, and perceptual quality in video-to-spatial audio generation.">
+  <meta name="theme-color" content="#ffffff">
+  <title>V2SA-Bench — A Source-Aware Benchmark for Video-to-Spatial Audio Generation</title>
+  <link rel="icon" href="./assets/images/logo.png">
+  <link rel="stylesheet" href="./assets/css/home.css">
+  <script src="./assets/js/logo.js" defer></script>
+  <script src="./assets/js/gt-examples.js" defer></script>
+  <script src="./assets/js/walkthrough.js" defer></script>
+  <script src="./assets/videos/spatial_energy_data.js" defer></script>
+  <script src="./assets/js/home.js" defer></script>
 </head>
-<body>
-  <svg class="icon-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="speaker-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol></svg>
-  <main>
-    <header class="page-header">
-      <div class="paper-brand"><img class="paper-logo" src="./assets/images/logo.png" alt=""><span class="paper-title">V2SA-Bench: A Source-Aware Benchmark for Video-to-Spatial Audio Generation</span></div>
-      <h1>Sound semantics</h1>
-      
-      <nav class="dimension-nav" aria-label="Dimensions">
-        <a href="./index.html" aria-current="page">Semantics</a>
-        <a href="./webpage_material/spatial.html">Spatial</a>
-        <a href="./webpage_material/temporal.html">Temporal</a>
-        <a href="./webpage_material/reverb.html">Acoustics</a>
-        <a href="./webpage_material/quality.html">Perceptual quality</a>
-      </nav>
-    </header>
-    <section class="dimension-section" id="semantics_single" aria-labelledby="semantics_single-title">
-      <div class="section-heading"><h2 id="semantics_single-title">Sound events – Single source</h2></div>
-      <div class="comparison-pairs" aria-label="Sound events – Single source examples">
-      <div class="comparison-pair" aria-label="Video 1">
-        <p class="original-class">Original class: typing on computer keyboard</p>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/semantics_single_01_poster.jpg" aria-label="Sound events – Single source example 1, score 0.0"><source src="./assets/videos/semantics_single_01.mp4" type="video/mp4"></video></div>
-          
-        </article>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/semantics_single_02_poster.jpg" aria-label="Sound events – Single source example 1, score 1.0"><source src="./assets/videos/semantics_single_02.mp4" type="video/mp4"></video></div>
-          
-        </article>
+<body><header class="site-nav"><a class="site-brand" href="./index.html">V2SA-Bench</a><nav aria-label="Project pages"><a href="#understand" aria-current="page">Understand the metrics</a><a href="#comparisons">Model comparisons ↓</a></nav></header>
+<a class="skip-link" href="#understand">Skip to content</a>
+<header class="hero">
+  <div class="hero-heading"><div class="hero-logo"><svg xmlns="http://www.w3.org/2000/svg" id="v2sa-logo" width="256" height="256" data-depth-sphere="" viewBox="0 0 256 256" role="img" aria-label="Stationary headphones at the center of a softly shaded sphere; counter-circulating dashes follow three perpendicular great circles, passing in front of and behind the headphones">
+<title>V2SA-Bench — Counterflow 3D</title>
+<style>#v2sa-logo { color-scheme: light dark; --v2sa-paper: light-dark(#ffffff, #17191e);
+    --v2sa-ink: light-dark(#080808, #f1f3f5);
+    --v2sa-sky: light-dark(#9ecbff, #9ecbff);
+    --v2sa-axis: light-dark(#78afe8, #9ecbff);
+    --v2sa-source: light-dark(#3c83cd, #b7dbff); }
+  #v2sa-logo .v2sa-headphones { fill: none; stroke: var(--v2sa-ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  #v2sa-logo .v2sa-headphone-depth { fill: none; stroke: var(--v2sa-ink); stroke-width: 5.5; opacity: .16; stroke-linecap: round; stroke-linejoin: round; }
+  #v2sa-logo .v2sa-headphone-halo { fill: none; stroke: var(--v2sa-paper); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+  #v2sa-logo .v2sa-sphere-arcs { fill: none; stroke: var(--v2sa-axis); stroke-width: 2.9; stroke-linecap: butt; stroke-linejoin: round; }
+  #v2sa-logo .v2sa-axis-guide { fill: none; stroke: var(--v2sa-axis); stroke-width: 1; stroke-linecap: butt; opacity: .28; }
+  #v2sa-logo .v2sa-sphere-outline { fill: none; stroke-width: 1.8; }
+  #v2sa-logo .v2sa-surface-highlight { stop-color: var(--v2sa-paper); }
+  #v2sa-logo .v2sa-surface-middle { stop-color: color-mix(in srgb, var(--v2sa-sky) 4%, var(--v2sa-paper)); }
+  #v2sa-logo .v2sa-surface-edge { stop-color: color-mix(in srgb, var(--v2sa-sky) 18%, var(--v2sa-paper)); }
+  #v2sa-logo .v2sa-rim-highlight { stop-color: var(--v2sa-sky); stop-opacity: .85; }
+  #v2sa-logo .v2sa-rim-edge { stop-color: var(--v2sa-sky); }
+  #v2sa-logo .v2sa-earcup-edge { stop-color: color-mix(in srgb, var(--v2sa-ink) 9%, var(--v2sa-paper)); }
+</style>
+<defs><radialGradient id="v2sa-sphere-surface" cx="32%" cy="23%" r="85%"><stop class="v2sa-surface-highlight" offset="0"></stop><stop class="v2sa-surface-middle" offset="0.62"></stop><stop class="v2sa-surface-edge" offset="1"></stop></radialGradient><linearGradient id="v2sa-sphere-rim" x1="0" y1="0" x2="1" y2="1"><stop class="v2sa-rim-highlight" offset="0"></stop><stop class="v2sa-rim-edge" offset="1"></stop></linearGradient><linearGradient id="v2sa-earcup-surface" x1="0" y1="0" x2="1" y2="1"><stop class="v2sa-surface-highlight" offset="0"></stop><stop class="v2sa-earcup-edge" offset="1"></stop></linearGradient></defs><circle cx="128" cy="128" r="122" fill="url(#v2sa-sphere-surface)"></circle><g class="v2sa-axis-guide"><path d="M6 128A122 70.436733 0 0 1 250 128"></path><path d="M6 128A122 70.436733 0 0 1 250 128" transform="rotate(120 128 128)"></path><path d="M6 128A122 70.436733 0 0 1 250 128" transform="rotate(240 128 128)"></path></g><g class="v2sa-sphere-arcs" data-sphere-back=""><path d="M6.000000 128.000000 A122 70.436733 0 0 1 7.708483 116.253354" opacity="0.7690683723231587" stroke-width="2.9"></path><path d="M10.157049 109.769632 A122 70.436733 0 0 1 17.073195 98.678541" opacity="0.7357474634062616" stroke-width="2.9"></path><path d="M22.344901 92.781634 A122 70.436733 0 0 1 33.997384 83.101937" opacity="0.7054422917274534" stroke-width="2.9"></path><path d="M41.732973 78.193709 A122 70.436733 0 0 1 57.327697 70.585061" opacity="0.6802181046549807" stroke-width="2.9"></path><path d="M67.000000 67.000000 A122 70.436733 0 0 1 85.474210 61.980919" opacity="0.6617938888528921" stroke-width="2.9"></path><path d="M96.424076 59.963341 A122 70.436733 0 0 1 116.518786 57.875868" opacity="0.6514252241806442" stroke-width="2.9"></path><path d="M128.000000 57.563267 A122 70.436733 0 0 1 148.345787 58.549661" opacity="0.6498187180006221" stroke-width="2.9"></path><path d="M159.575924 59.963341 A122 70.436733 0 0 1 178.786257 63.956379" opacity="0.6570838510541169" stroke-width="2.9"></path><path d="M189.000000 67.000000 A122 70.436733 0 0 1 205.765727 73.727565" opacity="0.6727255165297334" stroke-width="2.9"></path><path d="M214.267027 78.193709 A122 70.436733 0 0 1 227.445591 87.197327" opacity="0.6956777607743826" stroke-width="2.9"></path><path d="M233.655099 92.781634 A122 70.436733 0 0 1 242.348403 103.447724" opacity="0.7243764262731687" stroke-width="2.9"></path><path d="M245.842951 109.769632 A122 70.436733 0 0 1 249.458560 121.371318" opacity="0.7568657463991363" stroke-width="2.9"></path><path d="M189.000000 22.344901 A122 70.436733 120 0 1 198.318652 29.697814" opacity="0.7690683723231628" stroke-width="2.9"></path><path d="M202.709437 35.060195 A122 70.436733 120 0 1 208.856531 46.595298" opacity="0.7357474634062666" stroke-width="2.9"></path><path d="M211.327550 54.109183 A122 70.436733 120 0 1 213.884171 69.040378" opacity="0.7054422917274578" stroke-width="2.9"></path><path d="M214.267027 78.193709 A122 70.436733 120 0 1 213.058947 95.503460" opacity="0.680218104654984" stroke-width="2.9"></path><path d="M211.327550 105.672450 A122 70.436733 120 0 1 206.437096 124.181126" opacity="0.6617938888528945" stroke-width="2.9"></path><path d="M202.709437 134.672778 A122 70.436733 120 0 1 194.469887 153.119043" opacity="0.6514252241806452" stroke-width="2.9"></path><path d="M189.000000 163.218366 A122 70.436733 120 0 1 177.972865 180.345138" opacity="0.6498187180006216" stroke-width="2.9"></path><path d="M171.133514 189.363882 A122 70.436733 120 0 1 158.070274 204.003999" opacity="0.657083851054115" stroke-width="2.9"></path><path d="M150.327550 211.327550 A122 70.436733 120 0 1 136.118444 222.483313" opacity="0.6727255165297303" stroke-width="2.9"></path><path d="M128.000000 227.612583 A122 70.436733 120 0 1 113.613356 234.523745" opacity="0.6956777607743785" stroke-width="2.9"></path><path d="M105.672450 237.109183 A122 70.436733 120 0 1 92.088694 239.304760" opacity="0.7243764262731638" stroke-width="2.9"></path><path d="M84.866486 239.170173 A122 70.436733 120 0 1 73.011327 236.500539" opacity="0.7568657463991311" stroke-width="2.9"></path><path d="M189.000000 233.655099 A122 70.436733 240 0 1 177.972865 238.048832" opacity="0.7690683723231628" stroke-width="2.9"></path><path d="M171.133514 239.170173 A122 70.436733 240 0 1 158.070274 238.726161" opacity="0.7357474634062666" stroke-width="2.9"></path><path d="M150.327550 237.109183 A122 70.436733 240 0 1 136.118444 231.857685" opacity="0.7054422917274578" stroke-width="2.9"></path><path d="M128.000000 227.612583 A122 70.436733 240 0 1 113.613356 217.911479" opacity="0.680218104654984" stroke-width="2.9"></path><path d="M105.672450 211.327550 A122 70.436733 240 0 1 92.088694 197.837955" opacity="0.6617938888528945" stroke-width="2.9"></path><path d="M84.866486 189.363882 A122 70.436733 240 0 1 73.011327 173.005089" opacity="0.6514252241806452" stroke-width="2.9"></path><path d="M67.000000 163.218366 A122 70.436733 240 0 1 57.681348 145.105201" opacity="0.6498187180006216" stroke-width="2.9"></path><path d="M53.290563 134.672778 A122 70.436733 240 0 1 47.143469 116.039622" opacity="0.657083851054115" stroke-width="2.9"></path><path d="M44.672450 105.672450 A122 70.436733 240 0 1 42.115829 87.789123" opacity="0.6727255165297303" stroke-width="2.9"></path><path d="M41.732973 78.193709 A122 70.436733 240 0 1 42.941053 62.278928" opacity="0.6956777607743785" stroke-width="2.9"></path><path d="M44.672450 54.109183 A122 70.436733 240 0 1 49.562904 41.247516" opacity="0.7243764262731638" stroke-width="2.9"></path><path d="M53.290563 35.060195 A122 70.436733 240 0 1 61.530113 26.128143" opacity="0.7568657463991311" stroke-width="2.9"></path></g><g transform="translate(0 4)"><g class="v2sa-headphone-depth" transform="translate(2.5 2.5)"><path d="M69 158V132a59 59 0 0 1 118 0v26M78 135v-3a50 50 0 0 1 100 0v3"></path><path d="M83 127h11q6 0 6 6v35q0 6-6 6H83q-14 0-14-14v-19q0-14 14-14ZM173 127h-11q-6 0-6 6v35q0 6 6 6h11q14 0 14-14v-19q0-14-14-14Z"></path></g><g class="v2sa-headphone-halo"><path d="M69 158V132a59 59 0 0 1 118 0v26M78 135v-3a50 50 0 0 1 100 0v3"></path></g><g class="v2sa-headphones"><path d="M69 158V132a59 59 0 0 1 118 0v26M78 135v-3a50 50 0 0 1 100 0v3"></path><path class="v2sa-earcup-face" d="M83 127h11q6 0 6 6v35q0 6-6 6H83q-14 0-14-14v-19q0-14 14-14ZM173 127h-11q-6 0-6 6v35q0 6 6 6h11q14 0 14-14v-19q0-14-14-14Z" fill="url(#v2sa-earcup-surface)"></path><path d="M81 130v42M175 130v42"></path></g></g><g class="v2sa-axis-guide"><path d="M250 128A122 70.436733 0 0 1 6 128"></path><path d="M250 128A122 70.436733 0 0 1 6 128" transform="rotate(120 128 128)"></path><path d="M250 128A122 70.436733 0 0 1 6 128" transform="rotate(240 128 128)"></path></g><g class="v2sa-sphere-arcs" data-sphere-front=""><path d="M250.000000 128.000000 A122 70.436733 0 0 1 248.291517 139.746646" opacity="0.7909316276768413" stroke-width="2.9"></path><path d="M245.842951 146.230368 A122 70.436733 0 0 1 238.926805 157.321459" opacity="0.8242525365937384" stroke-width="2.9"></path><path d="M233.655099 163.218366 A122 70.436733 0 0 1 222.002616 172.898063" opacity="0.8545577082725467" stroke-width="2.9"></path><path d="M214.267027 177.806291 A122 70.436733 0 0 1 198.672303 185.414939" opacity="0.8797818953450195" stroke-width="2.9"></path><path d="M189.000000 189.000000 A122 70.436733 0 0 1 170.525790 194.019081" opacity="0.8982061111471079" stroke-width="2.9"></path><path d="M159.575924 196.036659 A122 70.436733 0 0 1 139.481214 198.124132" opacity="0.9085747758193559" stroke-width="2.9"></path><path d="M128.000000 198.436733 A122 70.436733 0 0 1 107.654213 197.450339" opacity="0.910181281999378" stroke-width="2.9"></path><path d="M96.424076 196.036659 A122 70.436733 0 0 1 77.213743 192.043621" opacity="0.9029161489458831" stroke-width="2.9"></path><path d="M67.000000 189.000000 A122 70.436733 0 0 1 50.234273 182.272435" opacity="0.8872744834702666" stroke-width="2.9"></path><path d="M41.732973 177.806291 A122 70.436733 0 0 1 28.554409 168.802673" opacity="0.8643222392256174" stroke-width="2.9"></path><path d="M22.344901 163.218366 A122 70.436733 0 0 1 13.651597 152.552276" opacity="0.8356235737268314" stroke-width="2.9"></path><path d="M10.157049 146.230368 A122 70.436733 0 0 1 6.541440 134.628682" opacity="0.8031342536008637" stroke-width="2.9"></path><path d="M67.000000 233.655099 A122 70.436733 120 0 1 57.681348 226.302186" opacity="0.7909316276768372" stroke-width="2.9"></path><path d="M53.290563 220.939805 A122 70.436733 120 0 1 47.143469 209.404702" opacity="0.8242525365937333" stroke-width="2.9"></path><path d="M44.672450 201.890817 A122 70.436733 120 0 1 42.115829 186.959622" opacity="0.8545577082725423" stroke-width="2.9"></path><path d="M41.732973 177.806291 A122 70.436733 120 0 1 42.941053 160.496540" opacity="0.879781895345016" stroke-width="2.9"></path><path d="M44.672450 150.327550 A122 70.436733 120 0 1 49.562904 131.818874" opacity="0.8982061111471056" stroke-width="2.9"></path><path d="M53.290563 121.327222 A122 70.436733 120 0 1 61.530113 102.880957" opacity="0.9085747758193549" stroke-width="2.9"></path><path d="M67.000000 92.781634 A122 70.436733 120 0 1 78.027135 75.654862" opacity="0.9101812819993785" stroke-width="2.9"></path><path d="M84.866486 66.636118 A122 70.436733 120 0 1 97.929726 51.996001" opacity="0.9029161489458849" stroke-width="2.9"></path><path d="M105.672450 44.672450 A122 70.436733 120 0 1 119.881556 33.516687" opacity="0.8872744834702696" stroke-width="2.9"></path><path d="M128.000000 28.387417 A122 70.436733 120 0 1 142.386644 21.476255" opacity="0.8643222392256216" stroke-width="2.9"></path><path d="M150.327550 18.890817 A122 70.436733 120 0 1 163.911306 16.695240" opacity="0.8356235737268363" stroke-width="2.9"></path><path d="M171.133514 16.829827 A122 70.436733 120 0 1 182.988673 19.499461" opacity="0.803134253600869" stroke-width="2.9"></path><path d="M67.000000 22.344901 A122 70.436733 240 0 1 78.027135 17.951168" opacity="0.7909316276768372" stroke-width="2.9"></path><path d="M84.866486 16.829827 A122 70.436733 240 0 1 97.929726 17.273839" opacity="0.8242525365937333" stroke-width="2.9"></path><path d="M105.672450 18.890817 A122 70.436733 240 0 1 119.881556 24.142315" opacity="0.8545577082725423" stroke-width="2.9"></path><path d="M128.000000 28.387417 A122 70.436733 240 0 1 142.386644 38.088521" opacity="0.879781895345016" stroke-width="2.9"></path><path d="M150.327550 44.672450 A122 70.436733 240 0 1 163.911306 58.162045" opacity="0.8982061111471056" stroke-width="2.9"></path><path d="M171.133514 66.636118 A122 70.436733 240 0 1 182.988673 82.994911" opacity="0.9085747758193549" stroke-width="2.9"></path><path d="M189.000000 92.781634 A122 70.436733 240 0 1 198.318652 110.894799" opacity="0.9101812819993785" stroke-width="2.9"></path><path d="M202.709437 121.327222 A122 70.436733 240 0 1 208.856531 139.960378" opacity="0.9029161489458849" stroke-width="2.9"></path><path d="M211.327550 150.327550 A122 70.436733 240 0 1 213.884171 168.210877" opacity="0.8872744834702696" stroke-width="2.9"></path><path d="M214.267027 177.806291 A122 70.436733 240 0 1 213.058947 193.721072" opacity="0.8643222392256216" stroke-width="2.9"></path><path d="M211.327550 201.890817 A122 70.436733 240 0 1 206.437096 214.752484" opacity="0.8356235737268363" stroke-width="2.9"></path><path d="M202.709437 220.939805 A122 70.436733 240 0 1 194.469887 229.871857" opacity="0.803134253600869" stroke-width="2.9"></path></g><circle class="v2sa-sphere-outline" cx="128" cy="128" r="122" stroke="url(#v2sa-sphere-rim)"></circle>
+</svg>
+</div>
+  <h1>V2SA-Bench: A Source-Aware Benchmark for Video-to-Spatial Audio Generation</h1></div>
+  <p class="authors">
+    <a href="https://sakshamsingh1.github.io/">Saksham Singh Kushwaha<sup>1*</sup></a>
+    <a href="https://scholar.google.co.jp/citations?user=-t9IslAAAAAJ">Kazuki Shimada<sup>2</sup></a>
+    <a href="https://scholar.google.com/citations?user=UT-g5BAAAAAJ">Koichi Saito<sup>2</sup></a>
+    <a href="https://yahshibu.github.io/">Takashi Shibuya<sup>2</sup></a>
+    <a href="https://www.yapengtian.com/">Yapeng Tian<sup>1</sup></a>
+    <a href="https://www.yukimitsufuji.com/">Yuki Mitsufuji<sup>2</sup></a>
+  </p>
+  <p class="affiliations"><span><sup>1</sup>The University of Texas at Dallas</span><span><sup>2</sup>Sony Group Corporation</span></p>
+  <p class="internship">*Work done during an internship at Sony Group Corporation.</p>
+  <nav class="resources" aria-label="Project resources">
+    <a class="primary" href="https://arxiv.org/abs/2611.40630">Paper <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/sakshamsingh1/v2sa_bench">Code <span aria-hidden="true">↗</span></a>
+    <a href="https://huggingface.co/datasets/singhsaksham/v2sa_bench">Dataset <span aria-hidden="true">↗</span></a>
+    <a href="#understand">Understand the metrics <span aria-hidden="true">↓</span></a>
+  </nav>
+</header>
+<main>
+  <section class="understand" id="understand" aria-labelledby="understand-title">
+    <div class="section-title"><div><p class="eyebrow">Scoring, explained</p><h2 id="understand-title">Understand what each score measures.</h2></div><a class="text-link" href="#comparisons">Compare model outputs ↓</a></div>
+    <p class="walkthrough-intro">Follow a visible source, inspect the metric’s evidence, and see how it contributes to the score.</p>
+    <nav class="dimensions gt-dimensions" aria-label="Metric walkthroughs"><button type="button" data-dimension="semantics" aria-pressed="true">Semantics</button><button type="button" data-dimension="temporal" aria-pressed="false">Temporal</button><button type="button" data-dimension="spatial" aria-pressed="false">Spatial</button><button type="button" data-dimension="acoustics" aria-pressed="false">Acoustics</button><button type="button" data-dimension="quality" aria-pressed="false">Perceptual quality</button></nav>
+    <div id="gt-walkthrough"></div>
+    <noscript><p>Enable JavaScript for the GT walkthroughs, or <a href="./webpage_material/spatial.html">browse the original examples</a>.</p></noscript>
+    <section class="comparisons" id="comparisons" aria-labelledby="comparisons-title">
+    <div class="section-title"><div><p class="eyebrow">Model comparisons</p><h2 id="comparisons-title">Compare audio outputs</h2></div><p>Use headphones for spatial examples.</p></div>
+    <nav class="dimensions" aria-label="Example dimensions">
+      <a href="./webpage_material/semantics.html">Semantics</a>
+      <a href="./webpage_material/temporal.html">Temporal</a>
+      <a href="#spatial-preview" aria-current="true">Spatial</a>
+      <a href="./webpage_material/reverb.html">Acoustics</a>
+      <a href="./webpage_material/quality.html">Perceptual quality</a>
+    </nav>
+    <div class="comparison-card" id="spatial-preview">
+      <div class="card-heading"><div><span class="task-label">Spatial · Static source</span><h3>See it on the right. Hear it on the right.</h3><p>The tabla is on the right side of the frame. Switch outputs at the same moment to compare its spatial alignment.</p></div><a class="text-link" href="./webpage_material/spatial.html">All spatial examples ↗</a></div>
+      <div class="comparison-body">
+        <div class="scene"><div class="scene-video"><video id="scene-video" muted playsinline preload="metadata" poster="./assets/videos/spatial_static_01_poster.jpg" aria-label="Muted video of the tabla example"><source src="./assets/videos/spatial_static_01.mp4" type="video/mp4"></video><span class="source-label" style="left:75.4%;top:51.8%">Tabla</span><span class="muted-label">Video muted · listen to selected output</span></div></div>
+        <div class="listening-panel">
+          <p class="panel-label" id="output-label">Select audio output</p>
+          <div class="output-buttons" role="group" aria-labelledby="output-label">
+            <button type="button" data-output="a" aria-pressed="true"><span>Output A</span><strong>0.0</strong></button>
+            <button type="button" data-output="b" aria-pressed="false"><span>Output B</span><strong>1.0</strong></button>
+          </div>
+          <p class="score-caption">Reported spatial score · higher is better</p>
+          <div class="energy-heading"><span>Audio energy across the stereo field</span></div>
+          <div class="energy-field"><canvas id="energy-map" width="600" height="88" role="img" aria-label="Audio energy distribution from left to right, with the visual source position marked in blue"></canvas><span class="gt-line" style="left:75.4%"><span>Visual source</span></span></div>
+          <div class="field-labels"><span>Left</span><span>Center</span><span>Right</span></div>
+          <p class="legend"><span class="key key-audio"></span>Audio estimate <span class="key key-visual"></span>Visual source position</p>
+          <p class="example-note" id="output-note" aria-live="polite">Output A has a reported spatial score of 0.0. Listen for where the tabla is heard relative to its visible position.</p>
+          <p class="provenance">Scores and outputs are from the original project examples.</p>
+        </div>
       </div>
-      <div class="comparison-pair" aria-label="Video 2">
-        <p class="original-class">Original class: bull bellowing</p>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/semantics_single_03_poster.jpg" aria-label="Sound events – Single source example 2, score 0.0"><source src="./assets/videos/semantics_single_03.mp4" type="video/mp4"></video></div>
-          
-        </article>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/semantics_single_04_poster.jpg" aria-label="Sound events – Single source example 2, score 1.0"><source src="./assets/videos/semantics_single_04.mp4" type="video/mp4"></video></div>
-          
-        </article>
-      </div>
-      </div>
-    </section>
-    <section class="dimension-section" id="multi_source" aria-labelledby="multi_source-title">
-      <div class="section-heading"><h2 id="multi_source-title">Sound events – Multiple sources.</h2></div>
-      <div class="comparison-pairs" aria-label="Sound events – Multiple sources. examples">
-      <div class="comparison-pair" aria-label="Video 1">
-        <p class="original-class">Original class: playing piano, man speaking</p>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=0.5</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/multi_source_01_poster.jpg" aria-label="Sound events – Multiple sources. example 1, score 0.5"><source src="./assets/videos/multi_source_01.mp4" type="video/mp4"></video></div>
-          
-        </article>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/multi_source_02_poster.jpg" aria-label="Sound events – Multiple sources. example 1, score 1.0"><source src="./assets/videos/multi_source_02.mp4" type="video/mp4"></video></div>
-          
-        </article>
-      </div>
-      <div class="comparison-pair" aria-label="Video 2">
-        <p class="original-class">Original class: playing cornet, man speaking</p>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/multi_source_03_poster.jpg" aria-label="Sound events – Multiple sources. example 2, score 0.0"><source src="./assets/videos/multi_source_03.mp4" type="video/mp4"></video></div>
-          
-        </article>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/multi_source_04_poster.jpg" aria-label="Sound events – Multiple sources. example 2, score 1.0"><source src="./assets/videos/multi_source_04.mp4" type="video/mp4"></video></div>
-          
-        </article>
-      </div>
-      </div>
-    </section>
-    <section class="dimension-section" id="soundscape" aria-labelledby="soundscape-title">
-      <div class="section-heading"><h2 id="soundscape-title">Soundscape</h2></div>
-      <div class="comparison-pairs" aria-label="Soundscape examples">
-      <div class="comparison-pair" aria-label="Video 1">
-        <p class="original-class">Original class: metro</p>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/soundscape_01_poster.jpg" aria-label="Soundscape example 1, score 0.0"><source src="./assets/videos/soundscape_01.mp4" type="video/mp4"></video></div>
-          
-        </article>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/soundscape_02_poster.jpg" aria-label="Soundscape example 1, score 1.0"><source src="./assets/videos/soundscape_02.mp4" type="video/mp4"></video></div>
-          
-        </article>
-      </div>
-      <div class="comparison-pair" aria-label="Video 2">
-        <p class="original-class">Original class: tram</p>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=0.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/soundscape_03_poster.jpg" aria-label="Soundscape example 2, score 0.0"><source src="./assets/videos/soundscape_03.mp4" type="video/mp4"></video></div>
-          
-        </article>
-        <article class="semantic-sample">
-          <h3 class="score-row"><span class="our-score">Our score=1.0</span></h3>
-          <div class="video-wrap"><video controls playsinline preload="metadata" poster="./assets/videos/soundscape_04_poster.jpg" aria-label="Soundscape example 2, score 1.0"><source src="./assets/videos/soundscape_04.mp4" type="video/mp4"></video></div>
-          
-        </article>
-      </div>
-      </div>
-    </section>
-  </main>
-  
-  <script src="./assets/js/index.js"></script>
-</body>
-</html>
+      <div class="transport"><button id="play-toggle" type="button" disabled aria-label="Play comparison">Play</button><label class="sr-only" for="timeline">Playback position in seconds</label><input id="timeline" type="range" min="0" max="10" step="0.01" value="0" disabled><span id="playback-time" aria-live="off">0:00 / 0:00</span></div>
+      <p id="media-status" class="media-status" role="status">Loading example…</p>
+      <audio id="audio-a" preload="metadata" src="./assets/videos/spatial_static_01.mp4"></audio>
+      <audio id="audio-b" preload="metadata" src="./assets/videos/spatial_static_02.mp4"></audio>
+      <details class="scoring"><summary>How is this scored?</summary><div><p>For a static source, the metric compares the visual and audio directions using left, center, and right regions. The joint score also requires the sound source to be recognized semantically.</p><p>The blue line marks the source’s horizontal position in the image; the white line tracks the audio direction estimate. The energy map is a listening aid, not a separate score.</p><p><a href="https://arxiv.org/abs/2611.40630">See the paper for thresholds and aggregation ↗</a></p></div></details>
+      <noscript><p>JavaScript is needed for synchronized playback. <a href="./webpage_material/spatial.html">Open the original spatial examples.</a></p></noscript>
+    </div>
+  </section>
+  </section>
+</main>
+<footer><a href="https://github.com/sakshamsingh1/v2sa_bench#citation">Cite V2SA-Bench ↗</a><span>Video-to-spatial audio, evaluated source by source.</span></footer>
+</body></html>
