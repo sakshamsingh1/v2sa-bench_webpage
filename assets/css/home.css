@@ -176,3 +176,6 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; 
 @media(max-width:500px) { .hero-heading { align-items:center; gap:11px; } .hero-heading .hero-logo { width:52px; height:52px; flex-basis:52px; } .hero-heading h1 { font-size:18px; } }
 
 .understand > .comparisons { margin-top:42px; border-top:1px solid var(--line); padding-top:34px; padding-bottom:0; }
+
+.venue { margin:14px 0 0; font-size:15px; font-weight:600; letter-spacing:.04em; color:var(--accent); }
+.hero .venue + .authors { margin-top:14px; }
